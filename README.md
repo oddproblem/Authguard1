@@ -44,14 +44,19 @@ AuthGuard is built using a modern technology stack to ensure performance and rel
 *   **State Management**: Provider
 *   **Animations**: Flutter Animate
 
-## Getting Started
+## Download and Installation
 
-To run AuthGuard locally, ensure you have the Flutter SDK installed on your system.
+The quickest way to get AuthGuard on your Android device is to download the latest APK:
 
-1.  Clone the repository to your local machine.
-2.  Configure your Supabase environment variables in the project initializer.
-3.  Run `flutter pub get` to install dependencies.
-4.  Execute `flutter run` on your connected device or emulator.
+1.  **Download APK**: Go to the [Releases](https://github.com/oddproblem/Authguard1/releases) page and download `app-release.apk` from the latest version.
+2.  **Install**: Open the downloaded file on your Android device. You may need to allow "Install from Unknown Sources" in your browser or file manager settings.
+
+For developers who want to run the code locally:
+
+1.  **Clone**: `git clone https://github.com/oddproblem/Authguard1.git`
+2.  **Setup**: Configure your Supabase environment variables in `lib/supabase_initializer.dart`.
+3.  **Dependencies**: Run `flutter pub get`.
+4.  **Run**: Execute `flutter run --release` on your connected device.
 
 For detailed instructions on setting up Google OAuth or specialized device configurations, please refer to the internal documentation guides provided in the repository.
 
