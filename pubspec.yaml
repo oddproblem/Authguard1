@@ -1,0 +1,34 @@
+name: authguard1
+
+description: A simple TOTP Authenticator app that scans otpauth:// QR codes and displays secure OTPs.
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  provider: ^6.1.2
+  flutter_secure_storage: ^9.2.4
+  otp: ^3.1.4
+  intl: ^0.20.2
+  local_auth: ^2.1.7
+  flutter_animate: ^4.5.0
+  base32: ^2.1.3
+  http: ^1.2.1
+  supabase_flutter: ^1.10.17
+  flutter_dotenv: ^5.1.0
+  mobile_scanner: ^3.2.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+dependency_overrides:
+  sign_in_with_apple:
+    path: local_plugins/sign_in_with_apple
