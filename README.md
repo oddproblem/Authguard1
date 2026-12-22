@@ -3,6 +3,10 @@
 AuthGuard is a professional-grade Time-Based One-Time Password (TOTP) authenticator designed for individuals who prioritize security, privacy, and simplicity. Built with Flutter and integrated with Supabase, it provides a seamless and secure experience for managing your two-factor authentication (2FA) codes across platforms.
 
 ![Landing Page](imgs/landing%20page.jpeg)
+<p align="center"><img src="docs/images/pipeline-animation.gif" alt="Animated walkthrough of the pipeline" width="900"></p>
+
+*How AuthGuard adds an account, unlocks the vault, generates a TOTP code, and is controlled remotely. Interactive version with a timeline: [`docs/pipeline-animation.html`](docs/pipeline-animation.html) (download and open it).*
+
 
 ## Core Philosophy
 
