@@ -44,22 +44,22 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--amber);outline-
 </main>
 <script>
 const CFG={name:'AuthGuard',theme:{a:'#2dd4bf',b:'#f472b6'},scenes:[
-{k:'Intro',kind:'title',dur:4,cap:'AuthGuard is a TOTP authenticator for 2FA codes. Secrets stay in the phone\'s secure storage, behind an optional biometric lock.',
+{k:'Intro',kind:'title',dur:4,cap:'AuthGuard is a TOTP authenticator for 2FA codes. Secrets stay in the phone\'s secure storage, behind a biometric lock.',
  kicker:'AUTHGUARD',l1:'Two-factor codes,',l2:'kept on your device.',sub:'Flutter · Supabase · Keystore / Keychain · RFC 6238',pills:['Scan','Store','Unlock','Generate','Control']},
 {k:'Add',kind:'flow',title:'Add an account',dur:11,cap:'A QR scan or a manual entry produces an otpauth URI. The app parses issuer and secret, builds an account model and writes it to Flutter Secure Storage, backed by the Android Keystore or iOS Keychain.',
  nodes:[{id:'qr',x:150,y:230,label:'QR scanner',sub:'camera',c:'a'},{id:'mn',x:150,y:440,label:'manual entry',sub:'validated form',c:'a'},{id:'pa',x:450,y:335,label:'URI parser',sub:'otpauth:// → issuer,\nname, secret',c:'b'},{id:'md',x:730,y:335,label:'account model',sub:'name · issuer · secret'},{id:'st',x:1030,y:335,label:'secure storage',sub:'Keystore / Keychain\nAES encrypted',shape:'db',c:'g'}],
  edges:[{a:'qr',b:'pa',pk:'otpauth://'},{a:'mn',b:'pa',pk:'secret'},{a:'pa',b:'md'},{a:'md',b:'st',pk:'encrypted'}],
  notes:[{t:7,x:700,y:490,c:'g',head:true,lines:['secrets are never stored in plain text']}],
  phases:[[0,'two ways in: scan or type'],[3,'the URI is parsed'],[6,'the secret is stored encrypted']]},
-{k:'Code',kind:'flow',title:'Unlock and generate a code',dur:12,cap:'Opening the app asks for a fingerprint or face check if enabled. The secret is read from secure storage and combined with the current 30-second time window to produce a 6-digit code, following RFC 6238, so it matches Google, GitHub, AWS and others.',
- nodes:[{id:'bio',x:150,y:335,label:'biometric unlock',sub:'fingerprint or face\n(optional)',c:'b'},{id:'st',x:430,y:335,label:'secure storage',sub:'secret',shape:'db',c:'g'},{id:'tp',x:720,y:335,label:'TOTP service',sub:'HMAC over time window\n6 digits',c:'a'},{id:'ck',x:720,y:520,label:'device clock',sub:'time ÷ 30 s'},{id:'cd',x:1010,y:335,label:'code card',sub:'code + countdown'}],
+{k:'Code',kind:'flow',title:'Unlock and generate a code',dur:12,cap:'Opening the app asks for a fingerprint or face check. The secret is read from secure storage and combined with the current 30-second time window to produce a 6-digit code, following RFC 6238, so it matches Google, GitHub, AWS and others.',
+ nodes:[{id:'bio',x:150,y:335,label:'biometric unlock',sub:'fingerprint or face',c:'b'},{id:'st',x:430,y:335,label:'secure storage',sub:'secret',shape:'db',c:'g'},{id:'tp',x:720,y:335,label:'TOTP service',sub:'HMAC over time window\n6 digits',c:'a'},{id:'ck',x:720,y:520,label:'device clock',sub:'time ÷ 30 s'},{id:'cd',x:1010,y:335,label:'code card',sub:'code + countdown'}],
  edges:[{a:'bio',b:'st',pk:'unlock'},{a:'st',b:'tp',pk:'secret'},{a:'ck',b:'tp',pk:'time'},{a:'tp',b:'cd',pk:'482 913'}],
  notes:[{t:8,x:860,y:470,c:'d',head:true,lines:['works with any RFC 6238 service','Google · GitHub · AWS ...']}],
  phases:[[0,'the app is locked'],[2.5,'the secret is read'],[5.5,'a new code every 30 seconds']]},
-{k:'Control',kind:'flow',title:'Cloud account and kill switch',dur:11,cap:'Supabase handles user accounts. A remote configuration layer lets an administrator broadcast a security message or temporarily disable the app, which then shows a disabled screen.',
+{k:'Control',kind:'flow',title:'Cloud account and kill switch',dur:11,cap:'Supabase handles user accounts. At startup the app fetches a remote configuration file; if it says the app is disabled, a screen with the administrator message is shown instead.',
  nodes:[{id:'ap',x:160,y:335,label:'AuthGuard app',sub:'Flutter · Provider'},{id:'lg',x:450,y:200,label:'login screen',sub:'email sign-in'},{id:'sb',x:760,y:200,label:'Supabase',sub:'user accounts',shape:'db',c:'a'},{id:'rc',x:760,y:470,label:'remote config',sub:'kill-switch flag',c:'b'},{id:'ds',x:1060,y:470,label:'disabled screen',sub:'message to the user',c:'r'}],
- edges:[{a:'ap',b:'lg'},{a:'lg',b:'sb',pk:'auth'},{a:'rc',b:'ap',dash:true,pk:'notice'},{a:'rc',b:'ds',pk:'disable'}],
- notes:[{t:7,x:60,y:540,c:'d',head:true,lines:['administrators can broadcast a message','or pause the app during maintenance']}],
+ edges:[{a:'ap',b:'lg'},{a:'lg',b:'sb',pk:'auth'},{a:'ap',b:'rc',dash:true,pk:'check'},{a:'rc',b:'ds',pk:'disable'}],
+ notes:[{t:7,x:60,y:540,c:'d',head:true,lines:['checked at startup; if the fetch fails,','the app stays enabled']}],
  phases:[[0,'accounts live in Supabase'],[4,'a remote flag controls the app']]}
 ]};
 
